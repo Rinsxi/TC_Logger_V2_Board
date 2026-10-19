@@ -1,11 +1,15 @@
 import time
-import board
-import busio
-import adafruit_mcp9600
+import RPi.GPIO as GPIO
+GPIO.setmode(GPIO.BCM)
+GPIO.setwarnings(False)        # << moved up here
+GPIO.setup(5, GPIO.OUT)
 
-i2c = busio.I2C(board.SCL, board.SDA)
-mcp = adafruit_mcp9600.MCP9600(i2c, address=0x60)   # ← use 0x60
+
 
 while True:
-    print((mcp.ambient_temperature, mcp.temperature, mcp.delta_temperature))
+    GPIO.output(5, GPIO.HIGH)
+    input("HIGH")
+    time.sleep(1)
+    GPIO.output(5, GPIO.LOW)
+    input("LOW")
     time.sleep(1)
